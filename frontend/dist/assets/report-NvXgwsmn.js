@@ -1,0 +1,1 @@
+import{l as t}from"./index-BkhsH6fO.js";function e(r){return t({url:"/reports/admission",params:r})}function i(r){return t({url:"/reports/inventory",params:r})}function o(r){return t({url:"/reports/finance",params:r})}function s(r){return t({url:"/reports/patient-visit",params:r})}export{e as a,o as f,i,s as v};
