@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>患者信息管理系统 - 登录</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", sans-serif;
+        }
+        body {
+            background-color: #f0f7ff;
+            /* 页面垂直+水平居中 */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .login-box {
+            width: 420px;
+            background: #ffffff;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 4px 18px rgba(32,112,224,0.15);
+            border-top: 5px solid #2070e0;
+        }
+        h2 {
+            text-align: center;
+            color: #2070e0;
+            margin-bottom: 25px;
+        }
+        .err-tip {
+            text-align: center;
+            margin-bottom:15px;
+        }
+        .item {
+            margin-bottom:18px;
+        }
+        label {
+            display: block;
+            margin-bottom:6px;
+            color:#333;
+            font-size:15px;
+        }
+        input,select {
+            width:100%;
+            height:42px;
+            padding:0 12px;
+            border:1px solid #d2dceb;
+            border-radius:6px;
+            font-size:15px;
+            outline:none;
+        }
+        input:focus,select:focus {
+            border-color:#2070e0;
+        }
+        button {
+            width:100%;
+            height:45px;
+            background:#2070e0;
+            color:#fff;
+            border:none;
+            border-radius:6px;
+            font-size:16px;
+            cursor:pointer;
+        }
+        button:hover {
+            background:#195ebd;
+        }
+    </style>
+</head>
+<body>
+<div class="login-box">
+    <h2>患者信息管理系统</h2>
+    <!-- 错误提示 -->
+    <p class="err-tip" style="color:red" th:text="${msg}" th:if="${msg}"></p>
+    <form action="/login" method="post">
+        <div class="item">
+            <label>账号</label>
+            <input type="text" name="username" required>
+        </div>
+        <div class="item">
+            <label>密码</label>
+            <input type="password" name="password" required>
+        </div>
+        <div>
+            <button type="submit">登录</button>
+        </div>
+    </form>
+</div>
+</body>
+</html>

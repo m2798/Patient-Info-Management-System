@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>管理员首页 - 患者信息管理系统</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        body {
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+            background: #f0f4f9;
+        }
+        /*左侧侧边栏固定不动*/
+        .left-menu {
+            width: 250px;
+            background: linear-gradient(#165DFF,#0F4BD8);
+            color: #fff;
+            box-shadow: 2px 0 10px rgba(22,93,255,0.15);
+            flex-shrink: 0;
+        }
+        .menu-title {
+            height: 70px;
+            line-height:70px;
+            text-align: center;
+            font-size:19px;
+            font-weight: bold;
+            border-bottom:1px solid rgba(255,255,255,0.2);
+        }
+        .menu-item {
+            padding:16px 26px;
+            cursor: pointer;
+            border-bottom:1px solid rgba(255,255,255,0.1);
+            transition: all 0.25s;
+        }
+        .menu-item:hover{
+            background: rgba(255,255,255,0.18);
+            padding-left:32px;
+        }
+        .menu-item.active{
+            background: rgba(255,255,255,0.25);
+            border-left:4px solid #fff;
+        }
+        /*右侧iframe容器，只刷新这里*/
+        .right-content{
+            flex:1;
+            overflow: hidden;
+        }
+        #mainFrame{
+            width:100%;
+            height:100%;
+            border:none;
+        }
+    </style>
+</head>
+<body>
+<!--左侧菜单固定常驻页面-->
+<div class="left-menu">
+    <div class="menu-title">🏥 医疗管理系统菜单</div>
+    <div class="menu-item" onclick="changePage('patient')">1.患者档案管理</div>
+    <div class="menu-item" onclick="changePage('order')">2.预约调度</div>
+    <div class="menu-item" onclick="changePage('record')">3.医疗记录访问</div>
+    <div class="menu-item" onclick="changePage('drug')">4.药物管理</div>
+    <div class="menu-item" onclick="changePage('finance')">5.财务管理</div>
+    <div class="menu-item" onclick="changePage('stat')">6.统计功能</div>
+</div>
+
+<!--右侧iframe 局部刷新，左侧不动-->
+<div class="right-content">
+    <iframe id="mainFrame" src="welcome"></iframe>
+</div>
+
+<script>
+    //切换iframe地址，只变右侧
+    function changePage(pageName){
+        document.getElementById('mainFrame').src = pageName;
+        //选中高亮
+        let items = document.querySelectorAll('.menu-item');
+        items.forEach(i=>i.classList.remove('active'));
+        event.currentTarget.classList.add('active');
+    }
+</script>
+</body>
+</html>
